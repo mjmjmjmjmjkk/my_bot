@@ -1,11 +1,22 @@
-# [ROKEY 12기] Project 1: 출근길 브리핑 봇
+# 출근길 브리핑 봇
 
-> 요구사항(한 문장): TODO 여기에 내 봇이 할 일을 한 문장으로 적어주세요.
+주가와 날씨 정보를 모아 Slack 채널에 전달하는 파이썬 브리핑 봇입니다.
 
-> 예시) 슬랙에 /stock TSLA 를 치면 현재가와 등락률을 3초 안에 보여 준다.
+## 주요 기능
 
-## 실행 방법 (계속 작성하세요)
-```bash
-python -m venv .venv
-pip install -r requirements.txt
+- Finnhub API로 주가 정보를 조회합니다.
+- 기상청 API로 날씨 정보를 조회합니다.
+- Slack Incoming Webhook으로 브리핑 메시지를 전송합니다.
+
+## 환경 설정
+
+로컬에서 실행하려면 프로젝트 폴더에 `.env` 파일을 만들고 아래 항목에 값을 입력합니다.
+
+```env
+FINNHUB_API_KEY=
+KMA_SERVICE_KEY=
+SLACK_WEBHOOK_URL=
 ```
+
+GitHub Actions에서 실행할 때는 같은 이름으로 GitHub Actions Secrets를 등록합니다.
+실제 API 키와 웹훅 URL이 들어 있는 `.env` 파일은 저장소에 올리지 않습니다.
